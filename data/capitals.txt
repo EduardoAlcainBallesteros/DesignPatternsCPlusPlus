@@ -1,0 +1,12 @@
+Tokyo 
+37000000
+Delhi
+28000000
+Shanghai
+25000000
+Sao Paulo
+21000000
+Mexico
+21000000
+Cairo
+20000000
