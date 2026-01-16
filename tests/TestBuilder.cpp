@@ -2,8 +2,9 @@
 #include <memory>
 #include "CreationalPatterns/Builder/HtmlBuilder.hpp"
 #include "CreationalPatterns/Builder/HtmlElement.hpp"
+#include "CreationalPatterns/Builder/StringBuilder.hpp"
 using HtmlBuilder = DesignPatterns::GoF::CreationalPatterns::Builder::HtmlBuilder;
-
+using StringBuilder = DesignPatterns::GoF::CreationalPatterns::Builder::StringBuilder;
 
 TEST(Builder, SimpleBuilder) {
 	HtmlBuilder htmlBuilder{ "ul" };
@@ -19,6 +20,17 @@ TEST(Builder, SimpleBuilder) {
 	//std::cout << expected << std::endl;
 
 	EXPECT_EQ(ret, expected);
+}
+
+TEST(Builder, TestSimpleStringBuilder) {
+	StringBuilder sb(20);
+
+	sb.Append("Hello ").Append("World").Append("!");
+
+	std::string expected("Hello World!");
+
+	EXPECT_EQ(expected, sb.ToString());
+
 }
 
 

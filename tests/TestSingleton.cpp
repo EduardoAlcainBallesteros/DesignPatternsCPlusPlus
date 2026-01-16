@@ -69,6 +69,7 @@ public:
 
 		
 	 }
+	 // https://en.cppreference.com/w/cpp/thread/jthread.html
 	 // https://en.cppreference.com/w/cpp/thread/jthread/join.html
 	 TEST(Singleton, ThreadSafety) {
 		 	
@@ -95,6 +96,7 @@ public:
 			 t.join();
 			 });
 	 }
+	 // https://boost-ext.github.io/di/index.html
 	 TEST(Singleton, DbDependencyInjection) {
 		 using namespace boost;
 		 auto injector = di::make_injector(di::bind<Database>.to<DummyDatabase>().in(di::singleton)
