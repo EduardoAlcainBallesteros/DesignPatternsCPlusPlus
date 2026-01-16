@@ -30,7 +30,7 @@ public:
 };
 
 
-	 TEST(RecordFinderTests, SingletonTotalPopulationTests) {
+	 TEST(Singleton, SingletonTotalPopulationTests) {
 			SingletonRecordFinder rf;
 		
 		
@@ -41,7 +41,7 @@ public:
 }
 
 
-	 TEST(RecorddFinderTests, DependandTotalPopulationTest) {
+	 TEST(Singleton, DependandTotalPopulationTest) {
 		 DummyDatabase db{};
 
 		 ConfigurableRecordFinder rf{ db };
@@ -50,4 +50,15 @@ public:
 		 int tp = rf.total_population(names);
 
 		 EXPECT_EQ(tp, 3);
+	 }
+
+
+	 TEST(Singleton, DeleteConstructorAndOperators) {
+		 SingletonDatabase& sd = SingletonDatabase::get_instance();
+		/* SingletonDatabase sd1 = sd;
+		 SingletonDatabase sd2 = std::move(sd);
+		 SingletonDatabase sd3(std::move(sd));
+		 SingletonDatabase sd4(sd);*/
+
+		
 	 }

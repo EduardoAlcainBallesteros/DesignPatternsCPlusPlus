@@ -20,8 +20,14 @@ public :
 	// since c++11 
 	// TO avoid that the compiler generates Copy Constructor
 	SingletonDatabase(const SingletonDatabase& other) = delete;
-	static int instance_count;
+	// Copy assigment
 	void operator=(const SingletonDatabase& other) = delete;
+	// Move assigment
+	SingletonDatabase& operator=(SingletonDatabase&&) = delete;
+	// Move constructor
+	SingletonDatabase(SingletonDatabase&&) = delete;
+	static int instance_count;
+	
 	// One concern is Thread safety if two threads call get_instance we might create two instances
 	// Second concern is the delete there is no static delete
 	static SingletonDatabase& get_instance();
