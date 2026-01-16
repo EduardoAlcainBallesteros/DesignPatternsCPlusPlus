@@ -1,15 +1,18 @@
 #include "gtest/gtest.h"
+#include <memory>
 #include "Singleton/SingletonDatabase.hpp"
 #include "Singleton/Database.hpp"
 #include "Singleton/ConfigurableRecordFinder.hpp"
 #include "Singleton/SingletonRecordFinder.hpp"
-
+// https://github.com/boost-ext/di
+#include "di.hpp"
 
 class DummyDatabase : public Database {
 private:
 	std::map<std::string, int> capitals;
 public:
 	DummyDatabase() {
+		std::cout << "Init DummyDatabase" << std::endl;
 		capitals["alpha"] = 1;
 		capitals["beta"] = 2;
 		capitals["gamma"] = 3;
@@ -87,4 +90,31 @@ public:
 		 std::for_each(std::begin(threads), std::end(threads), [](std::jthread& t) {
 			 t.join();
 			 });
+	 }
+	 TEST(Singleton, DbDependencyInjection) {
+		 using namespace boost;
+		 auto injector = di::make_injector(di::bind<Database>.to<DummyDatabase>().in(di::singleton)
+
+		 );
+		 // https://boost-ext.github.io/di/user_guide.html#di_singleton
+		 // you need the shared_ptr<...>
+		 ASSERT_EQ(injector.create<std::shared_ptr<DummyDatabase>>(), injector.create<std::shared_ptr<DummyDatabase>>());
+
+
+
+		 auto db = injector.create<std::shared_ptr<DummyDatabase>>();
+		 ConfigurableRecordFinder rf{ *db };
+		 // Uniform initialization
+		 std::vector<std::string> names{ "alpha", "beta" };
+		 int tp = rf.total_population(names);
+
+		 EXPECT_EQ(tp, 3);
+		 auto db2 = injector.create<std::shared_ptr<DummyDatabase>>();
+
+		 ConfigurableRecordFinder rf2{ *db2 };
+		 // Uniform initialization
+		
+		 tp = rf2.total_population(names);
+
+		 EXPECT_EQ(tp, 3);
 	 }
