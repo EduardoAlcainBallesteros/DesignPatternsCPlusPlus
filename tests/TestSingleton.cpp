@@ -1,11 +1,15 @@
 #include "gtest/gtest.h"
 #include <memory>
-#include "Singleton/SingletonDatabase.hpp"
-#include "Singleton/Database.hpp"
-#include "Singleton/ConfigurableRecordFinder.hpp"
-#include "Singleton/SingletonRecordFinder.hpp"
+#include "CreationalPatterns/Singleton/SingletonDatabase.hpp"
+#include "CreationalPatterns/Singleton/Database.hpp"
+#include "CreationalPatterns/Singleton/ConfigurableRecordFinder.hpp"
+#include "CreationalPatterns/Singleton/SingletonRecordFinder.hpp"
 // https://github.com/boost-ext/di
 #include "di.hpp"
+using Database = DesignPatterns::GoF::CreationalPatterns::Singleton::Database;
+using ConfigurableRecordFinder = DesignPatterns::GoF::CreationalPatterns::Singleton::ConfigurableRecordFinder;
+using SingletonDatabase = DesignPatterns::GoF::CreationalPatterns::Singleton::SingletonDatabase;
+using SingletonRecordFinder = DesignPatterns::GoF::CreationalPatterns::Singleton::SingletonRecordFinder;
 
 class DummyDatabase : public Database {
 private:
