@@ -13,7 +13,7 @@ class DLL_EXPORTS SingletonDatabase : public Database {
 private:
 	SingletonDatabase();
 
-	std::map<std::string, int> capitals;
+	std::map<std::string, int> m_capitals;
 	
 	
 public :
@@ -35,6 +35,6 @@ public :
 
 	// Inherited via Database
 	virtual int get_population(const std::string& name) override;
-
+	int getInstances() ;
 };
 

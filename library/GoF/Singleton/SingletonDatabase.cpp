@@ -4,7 +4,8 @@
 //SingletonDatabase* SingletonDatabase::instance;
 int SingletonDatabase::instance_count = 0;
 SingletonDatabase::SingletonDatabase() {
-	std::cout << "Init Database" << std::endl;
+	instance_count++;
+	std::cout << "Init Database "<< instance_count << std::endl;
 	// https://en.wikipedia.org/wiki/List_of_largest_cities
 
 	 // Get the current execution path
@@ -20,9 +21,9 @@ SingletonDatabase::SingletonDatabase() {
 	while (std::getline(ifs, s)) {
 		getline(ifs, s2);
 		int pop = boost::lexical_cast<int>(s2);
-		capitals[s] = pop;
+		m_capitals[s] = pop;
 	}
-	instance_count++;
+	
 	/*for (const auto& elem : capitals) {
 		std::cout << elem.first << " " << elem.second << std::endl;
 	}*/
@@ -43,12 +44,16 @@ SingletonDatabase& SingletonDatabase::get_instance() {
 
 
 int SingletonDatabase::get_population(const std::string& name)  {
-	if (capitals.find(name) != capitals.end()) {
-		return capitals[name];
+	if (m_capitals.find(name) != m_capitals.end()) {
+		return m_capitals[name];
 	}else{
 		return 0;
 
 	}
+}
+
+int SingletonDatabase::getInstances() {
+	return instance_count;
 }
 
 

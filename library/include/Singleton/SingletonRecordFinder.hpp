@@ -20,4 +20,7 @@ public :
 		}
 		return result;
 	}
+	int instances() {
+		return SingletonDatabase::get_instance().getInstances();
+	}
 };

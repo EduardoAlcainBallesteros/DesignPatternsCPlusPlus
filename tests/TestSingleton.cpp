@@ -62,3 +62,29 @@ public:
 
 		
 	 }
+	 // https://en.cppreference.com/w/cpp/thread/jthread/join.html
+	 TEST(Singleton, ThreadSafety) {
+		 	
+		 std::vector<std::string> names{ "Delhi", "Mexico" };
+		 auto getTotalPopulation = [&]() {
+			 SingletonRecordFinder rf;
+			 int tp = rf.total_population(names);
+			 EXPECT_EQ(tp, (28000000 + 21000000));
+			 //std::cout << "Id:" << std::this_thread::get_id() <<std::endl;
+			 EXPECT_EQ(1, rf.instances());
+			 };
+
+		 SingletonDatabase& sd = SingletonDatabase::get_instance();
+		 constexpr int numTh = 10;
+		 std::array<std::jthread,numTh> threads;
+		 for (int i = 0; i < numTh; ++i) {
+			 std::jthread accessDbThread(getTotalPopulation);
+			 threads[i] = std::move(accessDbThread);
+		 }
+		
+		 std::cout << "waiting for accessDbThreads to finish..." << std::endl;
+		 // Wait for all threads to finish
+		 std::for_each(std::begin(threads), std::end(threads), [](std::jthread& t) {
+			 t.join();
+			 });
+	 }
