@@ -1,4 +1,4 @@
-#include "Singleton.hpp"
+#include "Singleton/SingletonDatabase.hpp"
 #include <filesystem>
 // https://stackoverflow.com/questions/16049306/error-lnk2001-unresolved-external-symbol-private-static-class
 //SingletonDatabase* SingletonDatabase::instance;

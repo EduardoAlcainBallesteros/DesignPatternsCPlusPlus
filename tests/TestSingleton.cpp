@@ -1,5 +1,8 @@
 #include "gtest/gtest.h"
-#include "Singleton.hpp"
+#include "Singleton/SingletonDatabase.hpp"
+#include "Singleton/Database.hpp"
+#include "Singleton/ConfigurableRecordFinder.hpp"
+#include "Singleton/SingletonRecordFinder.hpp"
 
 
 class DummyDatabase : public Database {
