@@ -1,9 +1,5 @@
 #pragma once
 #include <iostream>
-#include <fstream>
-#include <string>
-#include <vector>
-#include <map>
 #include <boost/lexical_cast.hpp>
 #include "IDesignPatternsLibrayDll.hpp"
 #include "CreationalPatterns/Builder/PersonBuilder.hpp"
