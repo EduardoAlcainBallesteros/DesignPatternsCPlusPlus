@@ -33,8 +33,8 @@ namespace DesignPatterns {
 
 					// builder facets
 
-					//PersonAddressBuilder lives() const;
-					//PersonJobBuilder works() const;
+					PersonAddressBuilder lives() const;
+					PersonJobBuilder works() const;
 				};
 				
 				class DLL_EXPORTS PersonBuilder : public PersonBuilderBase {
@@ -48,9 +48,7 @@ namespace DesignPatterns {
 
 				
 					
-					//PersonAddressBuilder lives();
-					/*PersonJobBuilder works();*/
-					Person operator()();
+					
 				};
 			}
 		}

@@ -1,4 +1,6 @@
 #include "CreationalPatterns/Builder/PersonBuilder.hpp"
+#include "CreationalPatterns/Builder/PersonAddressBuilder.hpp"
+#include "CreationalPatterns/Builder/PersonJobBuilder.hpp"
 
 #include <iostream>
 
@@ -11,13 +13,13 @@ namespace DesignPatterns {
 
 			
 
-			/*	PersonAddressBuilder PersonBuilder::lives() {
+				PersonAddressBuilder PersonBuilderBase::lives() const {
 					return PersonAddressBuilder{ m_person };
-				}*/
-				/*
-				PersonJobBuilder PersonBuilder::works() {
+				}
+				
+				PersonJobBuilder PersonBuilderBase::works() const {
 					return PersonJobBuilder{ m_person };
-				}*/
+				}
 			}
 		}
 	}

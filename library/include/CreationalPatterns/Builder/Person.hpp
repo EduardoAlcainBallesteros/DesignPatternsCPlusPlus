@@ -19,15 +19,26 @@ namespace DesignPatterns {
 					
 					Person();
 
-				public:
-					std::string street_address, post_code, city;
+					std::string m_streetAddress, m_postCode, m_city;
 
 					// employment
-					std::string company_name, position;
-					int annual_income = 0;
+					std::string m_companyName, m_position;
+					int m_annualIncome;
+
+				public:
+					
 					static PersonBuilder create();
 
-					
+
+					std::string getStreetAddress(); 
+					std::string getPostCode();
+					std::string getCity();
+					std::string getCompanyName();
+					std::string getPosition();
+
+					int getAnualIncome();
+			
+				
 
 					Person(Person&& other);
 
@@ -37,12 +48,12 @@ namespace DesignPatterns {
 					friend std::ostream& operator<<(std::ostream& os, const Person& obj)
 					{
 						return os
-							<< "street_address: " << obj.street_address
-							<< " post_code: "<< obj.post_code
-							<< " city: " << obj.city
-							<< " company_name: " << obj.company_name
-							<< " position: " << obj.position
-							<< " annual_income: " << boost::lexical_cast<std::string>(obj.annual_income);
+							<< "street_address: " << obj.m_streetAddress
+							<< " post_code: "<< obj.m_postCode
+							<< " city: " << obj.m_city
+							<< " company_name: " << obj.m_companyName
+							<< " position: " << obj.m_position
+							<< " annual_income: " << boost::lexical_cast<std::string>(obj.m_annualIncome);
 					}
 
 						

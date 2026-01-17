@@ -5,16 +5,16 @@ namespace DesignPatterns {
 	namespace GoF {
 		namespace CreationalPatterns {
 			namespace Builder {
-				Person::Person() {
+				Person::Person() : m_annualIncome{ 0 } {
 
 				}
 				Person::Person(Person&& other)
-				: street_address{ move(other.street_address) },
-					post_code{ move(other.post_code) },
-					city{ move(other.city) },
-					company_name{ move(other.company_name) },
-					position{ move(other.position) },
-					annual_income{ other.annual_income }
+				: m_streetAddress{ move(other.m_streetAddress) },
+					m_postCode{ move(other.m_postCode) },
+					m_city{ move(other.m_city) },
+					m_companyName{ move(other.m_companyName) },
+					m_position{ move(other.m_position) },
+					m_annualIncome{ other.m_annualIncome }
 				{
 				}
 
@@ -22,17 +22,39 @@ namespace DesignPatterns {
 				{
 					if (this == &other)
 						return *this;
-					street_address = move(other.street_address);
-					post_code = move(other.post_code);
-					city = move(other.city);
-					company_name = move(other.company_name);
-					position = move(other.position);
-					annual_income = other.annual_income;
+					m_streetAddress = move(other.m_streetAddress);
+					m_postCode = move(other.m_postCode);
+					m_city = move(other.m_city);
+					m_companyName = move(other.m_companyName);
+					m_position = move(other.m_position);
+					m_annualIncome = other.m_annualIncome;
 					return *this;
 				}
 				
 				PersonBuilder Person::create() {
 					return PersonBuilder{};
+				}
+
+
+
+				std::string Person::getStreetAddress() {
+					return m_streetAddress;
+				}
+				std::string Person::getPostCode() {
+					return m_postCode;
+				}
+				std::string Person::getCity() {
+					return m_city;
+				}
+				std::string Person::getCompanyName() {
+					return m_companyName;
+				}
+				std::string Person::getPosition() {
+					return m_position;
+				}
+
+				int Person::getAnualIncome() {
+					return m_annualIncome;
 				}
 			}
 		}
