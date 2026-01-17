@@ -3,9 +3,12 @@
 #include "CreationalPatterns/Builder/HtmlBuilder.hpp"
 #include "CreationalPatterns/Builder/HtmlElement.hpp"
 #include "CreationalPatterns/Builder/StringBuilder.hpp"
+#include "CreationalPatterns/Builder/Person.hpp"
+
 using HtmlBuilder = DesignPatterns::GoF::CreationalPatterns::Builder::HtmlBuilder;
 using StringBuilder = DesignPatterns::GoF::CreationalPatterns::Builder::StringBuilder;
-
+using Person = DesignPatterns::GoF::CreationalPatterns::Builder::Person;
+//using PersonBuilder = DesignPatterns::GoF::CreationalPatterns::Builder::PersonBuilder;
 TEST(Builder, SimpleBuilder) {
 	HtmlBuilder htmlBuilder{ "ul" };
 
@@ -32,5 +35,21 @@ TEST(Builder, TestSimpleStringBuilder) {
 	EXPECT_EQ(expected, sb.ToString());
 
 }
+
+TEST(Builder, TestBuilderComposite) {
+
+
+	/*Person p = Person::create().lives().at("123 London Road").with_postcode("SW1 1GB").in("London")
+		.works().at("PragmaSoft").as_a("Consultant").earning(10e6);*/
+	//std::cout << p << std::endl;
+
+	/*std::string expected("Hello World!");
+
+	EXPECT_EQ(expected, sb.ToString());*/
+
+}
+
+
+
 
 
