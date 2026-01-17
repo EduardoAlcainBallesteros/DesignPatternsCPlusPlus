@@ -13,8 +13,16 @@ namespace DesignPatterns {
 	namespace GoF {
 		namespace CreationalPatterns {
 			namespace Builder {
+				// forward declaration is a way to tell the compiler that a class (or function, or variable) 
+				// will be defined later, but you want to use it before its actual definition.
 				class PersonJobBuilder;
 				class PersonAddressBuilder;
+				// Circular dependencies: When two classes depend on each other, you need to forward declare one of them 
+				// to break the circular dependency.
+				// Header files : In header files, you often want to declare classes, functions, or variables
+				// without defining them.The actual definition will be provided in a corresponding implementation file(e.g., .cpp file).
+				// Organizing code : Forward declarations help to organize your code by separating the 
+				// declaration of a class from its implementation.
 
 
 				class DLL_EXPORTS PersonBuilderBase
