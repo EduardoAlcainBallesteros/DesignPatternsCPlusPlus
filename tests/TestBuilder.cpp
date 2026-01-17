@@ -7,6 +7,8 @@
 #include "CreationalPatterns/Builder/PersonBuilder.hpp"
 #include "CreationalPatterns/Builder/PersonAddressBuilder.hpp"
 #include "CreationalPatterns/Builder/PersonJobBuilder.hpp"
+#include "CreationalPatterns/Builder/P.hpp"
+#include "CreationalPatterns/Builder/Tag.hpp"
 
 using HtmlBuilder = DesignPatterns::GoF::CreationalPatterns::Builder::HtmlBuilder;
 using StringBuilder = DesignPatterns::GoF::CreationalPatterns::Builder::StringBuilder;
@@ -14,6 +16,9 @@ using Person = DesignPatterns::GoF::CreationalPatterns::Builder::Person;
 //using PersonBuilder = DesignPatterns::GoF::CreationalPatterns::Builder::PersonBuilder;
 using PersonAddressBuilder = DesignPatterns::GoF::CreationalPatterns::Builder::PersonAddressBuilder;
 using PersonJobBuilder = DesignPatterns::GoF::CreationalPatterns::Builder::PersonJobBuilder;
+using Tag = DesignPatterns::GoF::CreationalPatterns::Builder::Tag;
+using P = DesignPatterns::GoF::CreationalPatterns::Builder::P;
+using IMG = DesignPatterns::GoF::CreationalPatterns::Builder::IMG;
 TEST(Builder, SimpleBuilder) {
 	HtmlBuilder htmlBuilder{ "ul" };
 
@@ -58,6 +63,18 @@ TEST(Builder, TestBuilderComposite) {
 
 	EXPECT_EQ(expected, sb.ToString());*/
 
+}
+
+
+
+TEST(Builder, GroovyStyleBuilder) {
+	P p{ IMG { "http://pokemon.com/pikachu.png" } };
+	std::string strP = p.ToString();
+	 std::cout << strP << std::endl;
+	 std::cout << p << std::endl;
+		std::string expected("<p/>\n<img src=\"http://pokemon.com/pikachu.png\"/>\n</p>\n");
+
+		EXPECT_EQ(strP, expected);
 }
 
 
