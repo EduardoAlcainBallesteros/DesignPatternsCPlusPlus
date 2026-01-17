@@ -7,21 +7,21 @@ namespace DesignPatterns {
 		namespace CreationalPatterns {
 			namespace Builder {
 
-				//PersonBuilder::PersonBuilder(Person& person)
-				//	: m_person{ person }
-				//{
-				//}
+				PersonBuilder::PersonBuilder(Person& person)
+					: m_person{ person }
+				{
+				}
 
-				///*PersonBuilder::PersonBuilder() :
-				//	m_person{ p }
-				//{
+				PersonBuilder::PersonBuilder() :
+					m_person{ p }
+				{
 
-				//}*/
+				}
 
-				//Person PersonBuilder::operator()()
-				//{
-				//	return std::move(m_person);
-				//}
+				Person PersonBuilder::operator()()
+				{
+					return std::move(m_person);
+				}
 
 				/*PersonAddressBuilder PersonBuilder::lives() {
 					return PersonAddressBuilder{ m_person };

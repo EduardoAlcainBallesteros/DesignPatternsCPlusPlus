@@ -22,25 +22,15 @@ namespace DesignPatterns {
 					Person p;
 				protected:
 					Person& m_person;
-					explicit PersonBuilder(Person& person)
-						: m_person{ person }
-					{
-					}
+					explicit PersonBuilder(Person& person);
 				public:
-					PersonBuilder() :
-						m_person{ p }
-					{
+					PersonBuilder();
 
-					}
-
-				/*	operator Person()
-					{
-						return std::move(person);
-					}*/
-					//PersonBuilder();
+				
+					
 					/*PersonAddressBuilder lives();
 					PersonJobBuilder works();*/
-					//Person operator()();
+					Person operator()();
 				};
 			}
 		}
