@@ -12,7 +12,7 @@ namespace DesignPatterns {
 		namespace CreationalPatterns {
 			namespace Builder {
 
-				/*class DLL_EXPORTS PersonAddressBuilder : public PersonBuilder {
+				class DLL_EXPORTS PersonAddressBuilder : public PersonBuilderBase {
 					typedef PersonAddressBuilder Self;
 				public:
 					explicit PersonAddressBuilder(Person& person);
@@ -22,7 +22,7 @@ namespace DesignPatterns {
 					Self& with_postcode(std::string post_code);
 
 					Self& in(std::string city);
-				};*/
+				};
 			}
 		}
 	}

@@ -16,14 +16,15 @@ namespace DesignPatterns {
 				// Builder Composite for person
 				class DLL_EXPORTS Person {
 				private:
+					
+					Person();
+
+				public:
 					std::string street_address, post_code, city;
 
 					// employment
 					std::string company_name, position;
 					int annual_income = 0;
-					Person();
-
-				public:
 					static PersonBuilder create();
 
 					

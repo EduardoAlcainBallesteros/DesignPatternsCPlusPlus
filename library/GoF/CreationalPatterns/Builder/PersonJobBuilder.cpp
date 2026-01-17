@@ -6,7 +6,7 @@ namespace DesignPatterns {
 	namespace GoF {
 		namespace CreationalPatterns {
 			namespace Builder {
-				/*explicit PersonJobBuilder(Person& person) : PersonBuilder{ person } {
+				/*PersonJobBuilder(Person& person) : PersonBuilderBase{ person } {
 
 				}
 				Self& at(std::string company_name) {

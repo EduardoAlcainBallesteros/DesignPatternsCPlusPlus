@@ -13,23 +13,43 @@ namespace DesignPatterns {
 	namespace GoF {
 		namespace CreationalPatterns {
 			namespace Builder {
-			/*	class PersonJobBuilder;
-				class PersonAddressBuilder;*/
-				
-				//class DLL_EXPORTS PersonBuilder : public PersonBuilderBase {
-				class DLL_EXPORTS PersonBuilder  {
-				
-					Person p;
+				class PersonJobBuilder;
+				class PersonAddressBuilder;
+
+
+				class DLL_EXPORTS PersonBuilderBase
+				{
 				protected:
 					Person& m_person;
-					explicit PersonBuilder(Person& person);
+					explicit PersonBuilderBase(Person& person)
+						: m_person{ person }
+					{
+					}
 				public:
-					PersonBuilder();
+					operator Person() const
+					{
+						return std::move(m_person);
+					}
+
+					// builder facets
+
+					//PersonAddressBuilder lives() const;
+					//PersonJobBuilder works() const;
+				};
+				
+				class DLL_EXPORTS PersonBuilder : public PersonBuilderBase {
+				//class DLL_EXPORTS PersonBuilder  {
+				
+					Person p;
+				public:
+					PersonBuilder() : PersonBuilderBase{ p }
+					{
+					}
 
 				
 					
-					/*PersonAddressBuilder lives();
-					PersonJobBuilder works();*/
+					//PersonAddressBuilder lives();
+					/*PersonJobBuilder works();*/
 					Person operator()();
 				};
 			}

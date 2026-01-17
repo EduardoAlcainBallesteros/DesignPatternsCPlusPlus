@@ -1,11 +1,11 @@
 #include "CreationalPatterns/Builder/PersonAddressBuilder.hpp"
-#include "CreationalPatterns/Builder/PersonBuilder.hpp"
+
 #include <iostream>
 namespace DesignPatterns {
 	namespace GoF {
 		namespace CreationalPatterns {
 			namespace Builder {
-				/*PersonAddressBuilder::PersonAddressBuilder(Person& person) : PersonBuilder{ person } {
+				PersonAddressBuilder::PersonAddressBuilder(Person& person) : PersonBuilderBase{ person } {
 
 				}
 
@@ -22,7 +22,7 @@ namespace DesignPatterns {
 				PersonAddressBuilder::Self& PersonAddressBuilder::in(std::string city) {
 					m_person.city = city;
 					return *this;
-				}*/
+				}
 			}
 		}
 	}

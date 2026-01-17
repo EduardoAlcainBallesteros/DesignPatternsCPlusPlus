@@ -12,7 +12,7 @@ namespace DesignPatterns {
 		namespace CreationalPatterns {
 			namespace Builder {
 
-				/*class DLL_EXPORTS PersonJobBuilder  : public PersonBuilder {
+				/*class DLL_EXPORTS PersonJobBuilder  : public PersonBuilderBase {
 					typedef PersonJobBuilder Self;
 				public:
 					explicit PersonJobBuilder(Person& person);
