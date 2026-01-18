@@ -32,6 +32,8 @@ set(DESIGN_PATTERNS_GoF_TEST_SOURCES
 ${PROJECT_SOURCE_DIR}/TestSingleton.cpp
 ${PROJECT_SOURCE_DIR}/TestBuilder.cpp
 ${PROJECT_SOURCE_DIR}/TestFactoryMethod.cpp
+${PROJECT_SOURCE_DIR}/TestAbstractFactory.cpp
+
 )
 
 find_package(GTest CONFIG REQUIRED)
