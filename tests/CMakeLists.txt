@@ -33,6 +33,7 @@ ${PROJECT_SOURCE_DIR}/TestSingleton.cpp
 ${PROJECT_SOURCE_DIR}/TestBuilder.cpp
 ${PROJECT_SOURCE_DIR}/TestFactoryMethod.cpp
 ${PROJECT_SOURCE_DIR}/TestAbstractFactory.cpp
+${PROJECT_SOURCE_DIR}/TestPrototype.cpp
 
 )
 
