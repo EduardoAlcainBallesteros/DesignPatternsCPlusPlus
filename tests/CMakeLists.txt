@@ -34,6 +34,7 @@ ${PROJECT_SOURCE_DIR}/TestBuilder.cpp
 ${PROJECT_SOURCE_DIR}/TestFactoryMethod.cpp
 ${PROJECT_SOURCE_DIR}/TestAbstractFactory.cpp
 ${PROJECT_SOURCE_DIR}/TestPrototype.cpp
+${PROJECT_SOURCE_DIR}/TestAdapter.cpp
 
 )
 

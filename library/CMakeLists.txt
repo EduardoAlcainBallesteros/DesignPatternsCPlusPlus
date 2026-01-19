@@ -107,8 +107,8 @@ SET (BOOST_DI_INCLUDE_DIR "C:/Work/Projects/C++/di-cpp14/include/boost")
 set(EXECUTABLE_BASE_OUTPUT_DIR "C:/Work/Projects/bin")
 
 
-file(GLOB_RECURSE DESIGN_PATTERNS_LIBRARY_SOURCES "*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/path/to/sources")
-file(GLOB_RECURSE DESIGN_PATTERNS_LIBRARY_HPP_SOURCES "*.hpp" "${CMAKE_CURRENT_SOURCE_DIR}/path/to/sources")
+file(GLOB_RECURSE DESIGN_PATTERNS_LIBRARY_SOURCES "*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/")
+file(GLOB_RECURSE DESIGN_PATTERNS_LIBRARY_HPP_SOURCES "*.hpp" "${CMAKE_CURRENT_SOURCE_DIR}/")
 
 
 
@@ -131,7 +131,19 @@ endif()
 
 # Link each target with other targets or add options, etc.
 
-
+# Group files into folders
+# Group files into folders for Visual Studio
+if(MSVC)
+    foreach(src ${DESIGN_PATTERNS_LIBRARY_SOURCES})
+	MESSAGE(STATUS "foreach ${src}")
+        get_filename_component(dir ${src} DIRECTORY)
+        string(REPLACE "${CMAKE_CURRENT_SOURCE_DIR}/" "" dir ${dir})
+        string(REPLACE "/" "\\" dir ${dir})
+		
+		MESSAGE(STATUS "foreach ${src} ${dir}")
+        set_source_files_properties(${src} PROPERTIES VS_FILTER ${dir})
+    endforeach()
+endif()
 
 MESSAGE(STATUS "ROOT ${DESIGN_PATTERNS_LIBRARY_PROJECT}  '${PROJECT_SOURCE_DIR}'")
 
