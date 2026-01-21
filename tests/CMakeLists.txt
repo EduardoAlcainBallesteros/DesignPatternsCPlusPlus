@@ -37,6 +37,7 @@ ${PROJECT_SOURCE_DIR}/TestPrototype.cpp
 ${PROJECT_SOURCE_DIR}/TestAdapter.cpp
 ${PROJECT_SOURCE_DIR}/TestBridge.cpp
 ${PROJECT_SOURCE_DIR}/TestComposite.cpp
+${PROJECT_SOURCE_DIR}/TestDecorator.cpp
 
 )
 
