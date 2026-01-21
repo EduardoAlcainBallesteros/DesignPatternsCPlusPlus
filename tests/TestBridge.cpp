@@ -11,9 +11,9 @@ using Circle = DesignPatterns::GoF::StructuralPatterns::Bridge::Circle;
 
 TEST(Bridge, Draw) {
 	std::shared_ptr<Render>  rr = std::make_shared<RasterRender>();
-	int x = 10;
-	int y = 10;
-	int radius = 5;
+	float x = 10;
+	float y = 10;
+	float radius = 5;
 	Circle circle(rr, x,y,radius);
 
 	std::string expected = std::format("Drawing a raster circle radius {}", radius);
