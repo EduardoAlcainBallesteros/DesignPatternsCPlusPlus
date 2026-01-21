@@ -5,6 +5,10 @@ namespace DesignPatterns {
 	namespace GoF {
 		namespace StructuralPatterns {
 			namespace Composite {
+				// On the other hand, the std::vector class is typically implemented entirely in the <vector> 
+				// header file, which means that the entire implementation is visible to the compiler when 
+				// you include the header file. This allows the compiler to generate the template instantiation
+				// for std::vector with any type parameter, without needing explicit instantiation.
 				template class Literal<float>;
 				template class AddExpression<float>;
 				
