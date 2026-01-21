@@ -1,0 +1,10 @@
+PIMpl
+https://stackoverflow.com/questions/2346163/pimpl-idiom-vs-bridge-design-pattern
+
+PIMPL is a way of hiding the implementation, primarily to break compilation dependencies.
+
+The Bridge pattern, on the other hand, is a way of supporting multiple implementations.
+
+swap is a standard C++ function for exchanging the values of two objects. If you swap the pointer to the implementation for a different implementation, you are essentially changing the mechanism of the class at runtime.
+
+But in its basic and common form, a class using PIMPL points to a single implementation, so there is no abstract class with distinct subclasses — just one class, forward declared, and compiled elsewhere. Changing the implementation class does not require any recompilation of sources that include the main header.
