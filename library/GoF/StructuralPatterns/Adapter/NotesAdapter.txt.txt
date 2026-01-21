@@ -1,0 +1,4 @@
+The stack in STL is an adapter for a container https://en.cppreference.com/w/cpp/header/stack.html
+
+ template<class T, class Container = deque<T>>
+  class stack;
