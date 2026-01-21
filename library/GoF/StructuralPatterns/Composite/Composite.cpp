@@ -22,12 +22,21 @@ namespace DesignPatterns {
 
 				}
 				template<typename TScalar>
+				void Literal<TScalar>::collect(std::vector<TScalar>& vec) {
+					vec.push_back(m_value);
+				}
+				template<typename TScalar>
 				TScalar AddExpression<TScalar>::eval() {
 					return m_leftExpression->eval() + m_rightExpression->eval();
 				}
 				template<typename TScalar>
 				AddExpression<TScalar>::AddExpression(std::shared_ptr<Expression<TScalar>> leftExpression, std::shared_ptr<Expression<TScalar>> rightExpression) : m_leftExpression{ leftExpression } , m_rightExpression {rightExpression}
 				{ }
+				template<typename TScalar>
+				void AddExpression<TScalar>::collect(std::vector<TScalar>& vec) {
+					m_leftExpression->collect(vec);
+					m_rightExpression->collect(vec);
+				}
 			}
 		}
 	}

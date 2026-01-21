@@ -11,15 +11,42 @@ TEST(Composite, AddSimple) {
 	
 	float op1Value = 2, op2Value = 5, op3Value = 7;
 	
-	std::shared_ptr<LiteralFloat> op1 = std::make_shared<LiteralFloat>(op1Value);
+	/*td::shared_ptr<LiteralFloat> op1 = std::make_shared<LiteralFloat>(op1Value);
 	std::shared_ptr<LiteralFloat> op2 = std::make_shared<LiteralFloat>(op2Value);
 	std::shared_ptr<LiteralFloat> op3 = std::make_shared<LiteralFloat>(op3Value);
 	std::shared_ptr<AddExpressionFloat> expr1 = std::make_shared<AddExpressionFloat>(op2, op3);
-	std::shared_ptr<AddExpressionFloat> expr2 = std::make_shared<AddExpressionFloat>(op1, expr1);
+	std::shared_ptr<AddExpressionFloat> expr2 = std::make_shared<AddExpressionFloat>(op1, expr1);*/
+	
+	AddExpressionFloat expr2(std::make_shared<LiteralFloat>(op1Value),
+		std::make_shared<AddExpressionFloat>(std::make_shared<LiteralFloat>(op2Value), std::make_shared<LiteralFloat>(op3Value)));
+
+
+	EXPECT_FLOAT_EQ(expr2.eval(), (op1Value + (op2Value + op3Value)));
+
+}
+
+
+TEST(Composite, AddSimplePrintLiterals) {
+
+	float op1Value = 2, op2Value = 5, op3Value = 7;
+
 	
 
+	AddExpressionFloat expr2(std::make_shared<LiteralFloat>(op1Value),
+		std::make_shared<AddExpressionFloat>(std::make_shared<LiteralFloat>(op2Value), std::make_shared<LiteralFloat>(op3Value)));
 
 
-	EXPECT_FLOAT_EQ(expr2->eval(), (op1Value + (op2Value + op3Value)));
+	EXPECT_FLOAT_EQ(expr2.eval(), (op1Value + (op2Value + op3Value)));
+
+	std::vector<float> vec;
+
+	expr2.collect(vec);
+
+	EXPECT_EQ(vec.size(), 3);
+
+	EXPECT_FLOAT_EQ(vec[0], op1Value );
+	EXPECT_FLOAT_EQ(vec[1], op2Value );
+	EXPECT_FLOAT_EQ(vec[2], op3Value);
+
 
 }
