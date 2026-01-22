@@ -2,10 +2,12 @@
 #include <memory>
 #include <format>
 #include "StructuralPatterns/Decorator/FuntionalDecorator.hpp"
+#include "StructuralPatterns/Decorator/Decorator.hpp"
 
 using Logger = DesignPatterns::GoF::StructuralPatterns::Decorator::Logger;
-
-
+using Circle = DesignPatterns::GoF::StructuralPatterns::Decorator::Circle;
+using Rectangle = DesignPatterns::GoF::StructuralPatterns::Decorator::Rectangle;
+using ColourCircle = DesignPatterns::GoF::StructuralPatterns::Decorator::ColourCircle;
 
 TEST(Decorator, FunctionalDecorator) {
 	
@@ -122,3 +124,15 @@ TEST(Decorator, FunctionalDecoratorTemplateArgumentVariadicString) {
 	EXPECT_EQ("ollaH", ret);
 }
  
+TEST(Decorator, SimpleDecorator) {
+	float radius = 4.0f;
+	Circle circle{ 2.0,3.0,radius };
+	std::string ret = circle.str();
+	std::string expected = std::format("Circle with radius {}", radius);
+	EXPECT_EQ(expected, ret);
+
+	ColourCircle colourCircle{ circle, "red" };
+	ret = colourCircle.str();
+	expected = std::format("Circle with radius {} and colour red", radius);
+	EXPECT_EQ(expected, ret);
+}
