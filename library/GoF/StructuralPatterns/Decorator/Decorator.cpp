@@ -6,7 +6,7 @@ namespace DesignPatterns {
 		namespace StructuralPatterns {
 			namespace Decorator {
 				
-				
+				template class ColourCircle2<Circle>;
 				Circle::Circle()
 				{
 					
@@ -21,6 +21,14 @@ namespace DesignPatterns {
 					return std::format("Circle with radius {}", m_radius);
 				}
 
+				float Circle::getRadius()
+				{
+					return 0.0f;
+				}
+				void Circle::setRadius(float radius)
+				{
+					m_radius = radius;
+				}
 
 				ColourCircle::ColourCircle(Shape& shape, const std::string& colour) : m_shape{ shape }, m_colour { colour }
 				{
@@ -41,6 +49,18 @@ namespace DesignPatterns {
 				{
 					return std::format("Rectangle with width {}, {}", m_widthX, m_widthY);
 				}
+
+				template<typename TShape>
+				ColourCircle2<TShape>::ColourCircle2(const std::string& colour) : m_colour{colour}
+				{
+				}
+				template<typename TShape>
+				std::string ColourCircle2<TShape>::str()
+				{
+					return std::format("{} and colour {}", TShape::str(), m_colour);
+				}
+					
+				
 			}
 		}
 	}

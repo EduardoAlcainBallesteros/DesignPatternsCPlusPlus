@@ -8,6 +8,7 @@ using Logger = DesignPatterns::GoF::StructuralPatterns::Decorator::Logger;
 using Circle = DesignPatterns::GoF::StructuralPatterns::Decorator::Circle;
 using Rectangle = DesignPatterns::GoF::StructuralPatterns::Decorator::Rectangle;
 using ColourCircle = DesignPatterns::GoF::StructuralPatterns::Decorator::ColourCircle;
+using ColourCircle2 = DesignPatterns::GoF::StructuralPatterns::Decorator::ColourCircle2<Circle>;
 
 TEST(Decorator, FunctionalDecorator) {
 	
@@ -134,5 +135,16 @@ TEST(Decorator, SimpleDecorator) {
 	ColourCircle colourCircle{ circle, "red" };
 	ret = colourCircle.str();
 	expected = std::format("Circle with radius {} and colour red", radius);
+	EXPECT_EQ(expected, ret);
+}
+
+TEST(Decorator, SimpleDecoratorMixinInheritance) {
+	float radius = 4.0f;
+
+
+	ColourCircle2 colourCircle{ "red" };
+	colourCircle.setRadius(radius);
+	std::string ret = colourCircle.str();
+	std::string expected = std::format("Circle with radius {} and colour red", radius);
 	EXPECT_EQ(expected, ret);
 }

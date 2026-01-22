@@ -22,11 +22,14 @@ namespace DesignPatterns {
 					float m_radius;
 				public:
 					Circle(const float x, const float y,const float radius);
+					// We must have the empty constructor for the MixingInheritance
 					Circle();
 					virtual std::string str() override;
+					float getRadius(); 
+					void setRadius(float radius);
 
 				};
-
+				
 				class DLL_EXPORTS ColourCircle : public Shape {
 				protected:
 					Shape& m_shape;
@@ -36,6 +39,18 @@ namespace DesignPatterns {
 					
 					ColourCircle(Shape& shape ,const std::string& colour);
 					virtual std::string str() override;
+
+				};
+				template<typename TShape>
+				class DLL_EXPORTS ColourCircle2 : public TShape {
+				protected:
+					
+					std::string m_colour;
+
+				public:
+
+					ColourCircle2(const std::string& colour);
+					std::string str() override;
 
 				};
 
@@ -53,6 +68,10 @@ namespace DesignPatterns {
 				};
 
 				
+				
+
+				
+
 			}
 		}
 	}
