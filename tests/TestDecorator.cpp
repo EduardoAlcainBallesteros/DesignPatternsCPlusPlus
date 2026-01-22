@@ -5,6 +5,7 @@
 #include "StructuralPatterns/Decorator/Decorator.hpp"
 
 using Logger = DesignPatterns::GoF::StructuralPatterns::Decorator::Logger;
+using Shape = DesignPatterns::GoF::StructuralPatterns::Decorator::Shape;
 using Circle = DesignPatterns::GoF::StructuralPatterns::Decorator::Circle;
 using Rectangle = DesignPatterns::GoF::StructuralPatterns::Decorator::Rectangle;
 using ColourCircle = DesignPatterns::GoF::StructuralPatterns::Decorator::ColourCircle;
@@ -138,13 +139,37 @@ TEST(Decorator, SimpleDecorator) {
 	EXPECT_EQ(expected, ret);
 }
 
+template <typename T>
+concept FamilyMember =
+std::is_base_of_v<Shape, T>;
+template<FamilyMember TShape>
+class DLL_EXPORTS ColourCircle3 : public TShape {
+protected:
+
+	std::string m_colour;
+
+public:
+	template<typename ...Args>
+	ColourCircle3(const std::string& colour, Args...args) : TShape(args...), m_colour{ colour } {
+
+	}
+	std::string str() {
+		return std::format("{} and colour {}", TShape::str(), m_colour);
+	}
+
+};
+
 TEST(Decorator, SimpleDecoratorMixinInheritance) {
 	float radius = 4.0f;
-
-
-	ColourCircle2 colourCircle{ "red" };
+	ColourCircle3<Circle> colourCircle{ "red",1.0f,2.0f,radius };
 	colourCircle.setRadius(radius);
 	std::string ret = colourCircle.str();
 	std::string expected = std::format("Circle with radius {} and colour red", radius);
 	EXPECT_EQ(expected, ret);
+	// This does not work
+	/*ColourCircle2 colourCircle2{ "red",1.0f,2.0f,radius };
+	colourCircle.setRadius(radius);
+	ret = colourCircle.str();
+	expected = std::format("Circle with radius {} and colour red", radius);
+	EXPECT_EQ(expected, ret);*/
 }

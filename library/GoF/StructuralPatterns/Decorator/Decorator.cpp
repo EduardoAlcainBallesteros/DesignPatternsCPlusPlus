@@ -7,6 +7,7 @@ namespace DesignPatterns {
 			namespace Decorator {
 				
 				template class ColourCircle2<Circle>;
+				//template class ColourCircle2<Rectangle>;
 				Circle::Circle()
 				{
 					
@@ -49,12 +50,13 @@ namespace DesignPatterns {
 				{
 					return std::format("Rectangle with width {}, {}", m_widthX, m_widthY);
 				}
-
-				template<typename TShape>
-				ColourCircle2<TShape>::ColourCircle2(const std::string& colour) : m_colour{colour}
+				template<FamilyMember TShape>
+				template<typename ...Args>
+				ColourCircle2<TShape>::ColourCircle2(const std::string& colour, Args ...args) : TShape(args...), m_colour{ colour }
 				{
 				}
-				template<typename TShape>
+			
+				template<FamilyMember TShape>
 				std::string ColourCircle2<TShape>::str()
 				{
 					return std::format("{} and colour {}", TShape::str(), m_colour);

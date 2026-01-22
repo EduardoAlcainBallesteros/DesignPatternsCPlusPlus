@@ -41,15 +41,19 @@ namespace DesignPatterns {
 					virtual std::string str() override;
 
 				};
-				template<typename TShape>
+				
+				template <typename T>
+				concept FamilyMember =
+					std::is_base_of_v<Shape, T> ;
+				template<FamilyMember TShape>
 				class DLL_EXPORTS ColourCircle2 : public TShape {
 				protected:
 					
 					std::string m_colour;
 
 				public:
-
-					ColourCircle2(const std::string& colour);
+					template<typename ...Args>
+					ColourCircle2(const std::string& colour, Args...args);
 					std::string str() override;
 
 				};
@@ -66,8 +70,8 @@ namespace DesignPatterns {
 					virtual std::string str() override;
 
 				};
+					
 
-				
 				
 
 				
