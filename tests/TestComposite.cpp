@@ -2,9 +2,19 @@
 #include <memory>
 #include <format>
 #include "StructuralPatterns/Composite/Composite.hpp"
+#include "StructuralPatterns/Composite/CompositeSpecification.hpp"
 using ExpressionFloat = DesignPatterns::GoF::StructuralPatterns::Composite::Expression<float>;
 using LiteralFloat = DesignPatterns::GoF::StructuralPatterns::Composite::Literal<float>;
 using AddExpressionFloat = DesignPatterns::GoF::StructuralPatterns::Composite::AddExpression<float>;
+
+using Product = DesignPatterns::GoF::StructuralPatterns::Composite::Product;
+using ColorSpecification = DesignPatterns::GoF::StructuralPatterns::Composite::ColorSpecification;
+
+using ProductFilter = DesignPatterns::GoF::StructuralPatterns::Composite::ProductFilter;
+using IProductSpecification = DesignPatterns::GoF::StructuralPatterns::Composite::ISpecification<Product>;
+
+using Color = DesignPatterns::GoF::StructuralPatterns::Composite::Color;
+using SizeProduct = DesignPatterns::GoF::StructuralPatterns::Composite::Size;
 
 
 TEST(Composite, AddSimple) {
@@ -48,5 +58,25 @@ TEST(Composite, AddSimplePrintLiterals) {
 	EXPECT_FLOAT_EQ(vec[1], op2Value );
 	EXPECT_FLOAT_EQ(vec[2], op3Value);
 
+
+}
+
+
+
+TEST(Composite, SpecificationSimple) {
+
+	Product apple{ "Apple",Color::Green,SizeProduct::Small };
+	Product tree{ "Tree",Color::Blue,SizeProduct::Small };
+	Product house{ "House",Color::Green,SizeProduct::Large };
+	std::vector<Product*> all{ &apple,&tree,&house };
+
+	ProductFilter pf;
+	ColorSpecification colorSpec(Color::Green);
+	colorSpec.is_satisfied(&apple);
+	std::vector<Product*> filtered= pf.filter(all, colorSpec);
+
+	for (auto& item : filtered) {
+		std::cout << *item << std::endl;
+	}
 
 }
