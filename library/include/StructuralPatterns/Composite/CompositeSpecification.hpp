@@ -59,7 +59,9 @@ namespace DesignPatterns {
 
 				class DLL_EXPORTS SizeSpecification : public ISpecification<Product>
 				{
+				private:
 					Size size;
+				public:
 					explicit SizeSpecification(const Size size) : size{ size } {
 					}
 
@@ -75,10 +77,13 @@ namespace DesignPatterns {
 				template <typename T>
 				class DLL_EXPORTS AndSpecification :  public ISpecification<T>
 				{
+				private:
 					// Important the & because otherwise  error C2259: 'ISpecification<T>': cannot instantiate abstract class
-					ISpecification<T>& first;
-					ISpecification<T>& second;
-					explicit AndSpecification(ISpecification<T>& first, ISpecification<T>& second) : first{ first }, second{ second } {
+					std::shared_ptr<ISpecification<T>>  m_first;
+					std::shared_ptr<ISpecification<T>> m_second;
+				public:
+
+					explicit AndSpecification(std::shared_ptr<ISpecification<T>>  first, std::shared_ptr<ISpecification<T>> second) : m_first{ first }, m_second{ second } {
 					}
 
 
@@ -86,7 +91,7 @@ namespace DesignPatterns {
 					virtual bool evalCondition(Product* item) override
 					{
 
-						return first.evalCondition(item) && second.evalCondition(item);
+						return m_first->evalCondition(item) && m_second->evalCondition(item);
 					}
 
 				};
