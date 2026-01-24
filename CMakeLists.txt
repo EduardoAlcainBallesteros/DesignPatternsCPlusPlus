@@ -24,12 +24,19 @@ if(MSVC)
     add_compile_options(/W4)
 endif()
 
+option(BUILD_TESTS "Build Tests" ON)
+option(BUILD_CONSOLE "Build Console" ON)
+
 
 # Include each subproject
 add_subdirectory(library)
-#add_subdirectory(console)
+if(BUILD_TESTS)
+	add_subdirectory(console)
+endif()
 #add_subdirectory(benchmark)
-add_subdirectory(tests)
+if(BUILD_TESTS)
+	add_subdirectory(tests)
+endif()
 
 
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
