@@ -3,6 +3,8 @@
 #include <ostream>
 #include <memory>
 #include <vector>
+#include <algorithm>
+#include <functional>
 #include <string>
 #include "IDesignPatternsLibrayDll.hpp"
 class PersonBuilder;
@@ -37,6 +39,7 @@ namespace DesignPatterns {
 				template <typename TObject> class DLL_EXPORTS IFilter {
 				public:
 					virtual std::vector<TObject*> filter(std::vector<TObject*> items, ISpecification<TObject>& spec) = 0;
+					virtual std::vector<TObject*> filterOptimized(std::vector<TObject*> items, ISpecification<TObject>& spec) = 0;
 				};
 				
 
@@ -111,7 +114,56 @@ namespace DesignPatterns {
 						}
 						return result;
 					}
+
+					virtual Items filterOptimized(Items items, ISpecification<Product>& spec) override {
+						Items result;
+						auto f = std::begin(items);
+						auto f1 = std::end(items);
+						std::copy_if(std::begin(items), std::end(items), std::back_inserter(result), [&](Product* product) {
+							return spec.evalCondition(product);
+							});
+						/*std::copy_if(std::begin(items), std::end(items), std::back_inserter(result), [&](Product * p){
+							{
+								return spec.evalCondition(p);
+							};*/
 					
+						return result;
+					}
+
+					
+				};
+
+				class DLL_EXPORTS ProductFilterFunction {
+				public:
+					std::vector<Product*> filter(const std::vector<Product*>& products, std::function<bool(Product*)> func)
+					{
+
+						std::vector<Product*> filtered;
+						std::copy_if(std::begin(products), std::end(products), std::back_inserter(filtered), func);
+
+						return filtered;
+					}
+
+					template <typename T, typename MemberType>
+					std::vector<Product*> filterByMemberType(T t, MemberType mt, std::vector<Product*> prod)
+					{
+						return filter(prod, [&t, mt](Product* p)
+							{
+								//	std::cout << "Check " << t << " " << p->*mt << std::endl;
+								return p->*mt == t;
+							}
+						);
+					}
+
+					template <typename T1, typename T2, typename MemberType1, typename MemberType2>
+					std::vector<Product*> filterAndByMemberType(T1 t1, T2 t2, MemberType1 mt1, MemberType2 mt2, std::vector<Product*> prod)
+					{
+						return filter(prod, [&t1, &t2, mt1, mt2](Product* p)
+							{
+								return p->*mt1 == t1 && p->*mt2 == t2;
+							}
+						);
+					}
 				};
 
 			}
