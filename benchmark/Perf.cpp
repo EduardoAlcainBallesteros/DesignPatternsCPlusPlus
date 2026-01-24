@@ -6,10 +6,21 @@
 #include <iostream>
 #include <array>
 #include <random>
-#include "MathFunctionsReference.h"
-#include "VLCExperiment.h"
-#include "MIPPExperiment.h"
-#include "Maths.h"
+#include <algorithm>
+#include "StructuralPatterns/Composite/CompositeSpecification.hpp"
+#include "include/ProductData.hpp"
+using Product = DesignPatterns::GoF::StructuralPatterns::Composite::Product;
+using ColorSpecification = DesignPatterns::GoF::StructuralPatterns::Composite::ColorSpecification;
+using SizeSpecification = DesignPatterns::GoF::StructuralPatterns::Composite::SizeSpecification;
+
+using ProductFilter = DesignPatterns::GoF::StructuralPatterns::Composite::ProductFilter;
+using IProductSpecification = DesignPatterns::GoF::StructuralPatterns::Composite::ISpecification<Product>;
+using AndSpecification = DesignPatterns::GoF::StructuralPatterns::Composite::AndSpecification<Product>;
+
+using Color = DesignPatterns::GoF::StructuralPatterns::Composite::Color;
+using SizeProduct = DesignPatterns::GoF::StructuralPatterns::Composite::Size;
+
+using ProductData = DesignPatterns::Benchmark::ProductData;
 
 
 #include <tbb/parallel_reduce.h>
@@ -18,18 +29,12 @@
 
 #include <opencv2/core/core.hpp>
 
-class AtanData : public benchmark::Fixture {
+class ProductDataTest : public benchmark::Fixture {
 protected:
 	void SetUp(::benchmark::State& state) override {
 		m_elements = state.range(0);
-		yVec.resize(m_elements);
-		xVec.resize(m_elements);
-		retVec.resize(m_elements);
-		MathFunctions::MathUtils math_utils;
-
-
-		math_utils.random_range(yVec, xVec.size(), -3.0f, 45.0f);
-		math_utils.random_range(xVec, yVec.size(), -3.0f, 45.0f);
+		//std::cout << "Setup" << std::endl;
+		all =ProductData::Instance().GetData();
 
 
 
@@ -41,79 +46,47 @@ protected:
 
 	size_t m_elements;
 
-	std::vector<float> yVec;
-	std::vector<float> xVec;
-	std::vector<float> retVec;
+	std::vector<Product*> all;
+
 };
 
 
 
 
-BENCHMARK_DEFINE_F(AtanData, atan2_32f_vectorVCL)(benchmark::State& state) {
-	for (auto _ : state) {
-		VLCExperiment::atan2_32f_vector_func(xVec.data(), yVec.data(), retVec.data(), xVec.size());
-	}
-}
+BENCHMARK_DEFINE_F(ProductDataTest, productFilterSpecification)(benchmark::State& state) {
+	std::cout << "Bench" << std::endl;
+	ProductFilter pf;
+	AndSpecification andSpecification(std::make_shared<ColorSpecification>(Color::Green),
+		std::make_shared<SizeSpecification>(SizeProduct::Small));
 
-BENCHMARK_DEFINE_F(AtanData, atan2_32f_vectorMIPP)(benchmark::State& state) {
+	std::vector<Product*> filtered;
 	for (auto _ : state) {
-		MIPPExperiment::atan2_32f_MIPP_vector_func(xVec.data(), yVec.data(), retVec.data(), xVec.size());
+		filtered = pf.filter(all, andSpecification);
 	}
-}
+	std::cout << "Found" << filtered.size();
 
-BENCHMARK_DEFINE_F(AtanData, atan2_32f_vectorOpenCV)(benchmark::State& state) {
-	for (auto _ : state) {
-		for (size_t i = 0; i < retVec.size(); ++i) {
-			retVec[i] = cv::fastAtan2(yVec[i], xVec[i]);
-			//vecRef[i] = MathFunctionsReference::atan_f32(yVec[i], xVec[i]);
-
-		}
-	}
+	/*for (auto& item : filtered) {
+		std::cout << *item << std::endl;
+	}*/
 }
 
 
 
-BENCHMARK_REGISTER_F(AtanData, atan2_32f_vectorVCL)->Arg(1 << 10)
-->Arg(2 << 10)
-->Arg(4 << 10)
-->Arg(8 << 10)
-->Arg(16 << 10)
-->Arg(32 << 10)
-->Arg(64 << 10)
-->Arg(128 << 10)
-->Arg(256 << 10)
-->Arg(512 << 10)
-->Arg(1024 << 10)
+
+
+BENCHMARK_REGISTER_F(ProductDataTest, productFilterSpecification)
+//->Arg(1 << 10)
+//->Arg(2 << 10)
+//->Arg(4 << 10)
+//->Arg(8 << 10)
+//->Arg(16 << 10)
+//->Arg(32 << 10)
+//->Arg(64 << 10)
+//->Arg(128 << 10)
+//->Arg(256 << 10)
+//->Arg(512 << 10)
+//->Arg(1024 << 10)
 ->Arg(2048 << 10)->Unit(benchmark::kNanosecond);;
-
-
-BENCHMARK_REGISTER_F(AtanData, atan2_32f_vectorMIPP)->Arg(1 << 10)
-->Arg(2 << 10)
-->Arg(4 << 10)
-->Arg(8 << 10)
-->Arg(16 << 10)
-->Arg(32 << 10)
-->Arg(64 << 10)
-->Arg(128 << 10)
-->Arg(256 << 10)
-->Arg(512 << 10)
-->Arg(1024 << 10)
-->Arg(2048 << 10)->Unit(benchmark::kNanosecond);;
-
-
-BENCHMARK_REGISTER_F(AtanData, atan2_32f_vectorOpenCV)->Arg(1 << 10)
-->Arg(2 << 10)
-->Arg(4 << 10)
-->Arg(8 << 10)
-->Arg(16 << 10)
-->Arg(32 << 10)
-->Arg(64 << 10)
-->Arg(128 << 10)
-->Arg(256 << 10)
-->Arg(512 << 10)
-->Arg(1024 << 10)
-->Arg(2048 << 10)->Unit(benchmark::kNanosecond);;
-
 
 
 

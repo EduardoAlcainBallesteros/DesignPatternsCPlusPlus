@@ -26,6 +26,7 @@ endif()
 
 option(BUILD_TESTS "Build Tests" ON)
 option(BUILD_CONSOLE "Build Console" ON)
+option(BUILD_BENCHMARK "Build Benchmark" ON)
 
 
 # Include each subproject
@@ -33,7 +34,9 @@ add_subdirectory(library)
 if(BUILD_TESTS)
 	add_subdirectory(console)
 endif()
-#add_subdirectory(benchmark)
+if (BUILD_BENCHMARK)
+	add_subdirectory(benchmark)
+endif()
 if(BUILD_TESTS)
 	add_subdirectory(tests)
 endif()
