@@ -122,11 +122,7 @@ namespace DesignPatterns {
 						std::copy_if(std::begin(items), std::end(items), std::back_inserter(result), [&](Product* product) {
 							return spec.evalCondition(product);
 							});
-						/*std::copy_if(std::begin(items), std::end(items), std::back_inserter(result), [&](Product * p){
-							{
-								return spec.evalCondition(p);
-							};*/
-					
+						
 						return result;
 					}
 

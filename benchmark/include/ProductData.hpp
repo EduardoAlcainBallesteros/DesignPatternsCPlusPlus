@@ -8,7 +8,7 @@ using Product = DesignPatterns::GoF::StructuralPatterns::Composite::Product;
 namespace DesignPatterns {
 	namespace Benchmark {
 
-		constexpr size_t NUM_ELEMENTS = 2 << 10;
+		constexpr size_t NUM_ELEMENTS = 2 << 20;
 		class ProductData {
 
 		private:
