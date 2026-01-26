@@ -41,6 +41,7 @@ ${PROJECT_SOURCE_DIR}/TestDecorator.cpp
 ${PROJECT_SOURCE_DIR}/TestFacade.cpp
 ${PROJECT_SOURCE_DIR}/TestFlyweight.cpp
 ${PROJECT_SOURCE_DIR}/TestNullObject.cpp
+${PROJECT_SOURCE_DIR}/TestProxy.cpp
 )
 
 find_package(GTest CONFIG REQUIRED)
