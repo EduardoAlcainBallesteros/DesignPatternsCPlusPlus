@@ -1,0 +1,9 @@
+The smartpointer in C++ is a proxy
+A proxy has the same interface as the underlying object. To create a proxy,
+simply replicate the existing interface of an object. Add relevant functionality to the refined
+member functions.
+Different proxies (communication, logging, caching, etc.) have completely different behavious)
+how is Proxy different from Decorator?
+- Proxy provides an identical interface; decorator provides an enhaced interface
+- Decorator typically aggregates (or has reference to) waht it is decorating; proxy does not have to
+- Proxy might even be working with a materialized object.
