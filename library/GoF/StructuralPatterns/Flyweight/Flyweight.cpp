@@ -31,12 +31,15 @@ namespace DesignPatterns {
 					return names.left.find(lastName)->second;
 				}
 			
-
-				/*std::ostream& operator<<(std::ostream& os, const User& user)
+				UserBoost::UserBoost(std::string firstName, std::string lastName) : m_firstName{ firstName }, m_lastName{ lastName }
 				{
-					os << "FirstName:" << user.getFirstName() << "["<< user.firstName << "]" << "LastName:" << user.getLastName()<<  "[" << user.lastName << "]" << std::endl;
-					return os;
-				}*/
+				}
+				const std::string& UserBoost::getFirstName() const {
+					return m_firstName;
+				}
+				const std::string& UserBoost::getLastName() const {
+					return m_lastName;
+				}
 
 			}
 		}
