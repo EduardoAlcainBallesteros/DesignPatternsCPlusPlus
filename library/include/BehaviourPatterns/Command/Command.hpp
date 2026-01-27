@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 #include <memory>
-
+#include <vector>
 #include "IDesignPatternsLibrayDll.hpp"
 
 namespace DesignPatterns {
@@ -28,19 +28,28 @@ namespace DesignPatterns {
 
 
 				};
+				class DLL_EXPORTS ICommand {
+				public:
+					~ICommand() {};
+					virtual void execute()const = 0;
+					virtual void undo() const = 0;
+				};
 
-				class DLL_EXPORTS Command {
+
+				class DLL_EXPORTS Command : public ICommand {
 				public:
 					enum Action { withdraw, deposit };
 					explicit Command(BankAccount& bankAccount, Action action, int amount);
-					void execute() const ;
+					void execute() const override ;
+					void undo() const override;
+					
 				private:
 					BankAccount& m_bankAccount;
 					Action m_action;
 					int m_amount;
 				
 				};
-
+				
 			}
 		}
 	}

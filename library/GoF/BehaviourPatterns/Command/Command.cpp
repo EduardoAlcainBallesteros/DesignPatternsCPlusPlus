@@ -50,6 +50,22 @@ namespace DesignPatterns {
 						break;
 					}
 				}
+				void Command::undo() const {
+					switch (m_action)
+					{
+					case DesignPatterns::GoF::BehaviourPatterns::Command::Command::withdraw:
+						m_bankAccount.deposit(m_amount);
+						break;
+					case DesignPatterns::GoF::BehaviourPatterns::Command::Command::deposit:
+						m_bankAccount.withdraw(m_amount);
+						
+						break;
+					default:
+						break;
+					}
+				}
+
+		
 			}
 		}
 	}
