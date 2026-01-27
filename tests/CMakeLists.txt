@@ -43,7 +43,7 @@ ${PROJECT_SOURCE_DIR}/TestFlyweight.cpp
 ${PROJECT_SOURCE_DIR}/TestNullObject.cpp
 ${PROJECT_SOURCE_DIR}/TestProxy.cpp
 ${PROJECT_SOURCE_DIR}/TestChainOfResponsibility.cpp
-
+${PROJECT_SOURCE_DIR}/TestCommand.cpp
 )
 
 find_package(GTest CONFIG REQUIRED)

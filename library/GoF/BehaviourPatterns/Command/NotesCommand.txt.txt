@@ -1,0 +1,14 @@
+Motivation 
+Ordinary C++ statements are perishable
+- Cannot undo a field assigment
+- Cannot directly serialize a sequence of actions
+
+Want an object that represents an operation
+- X should change its Y to Z
+- X should do W
+Uses: GUI commands, multi-level, undo/redo, macro recording
+
+Command 
+An object which represents an instruction to perform a particular
+action. It contains all information necessary for the action to be 
+performanced
