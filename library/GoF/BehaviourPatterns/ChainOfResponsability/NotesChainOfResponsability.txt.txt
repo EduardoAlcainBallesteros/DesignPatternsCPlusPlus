@@ -1,0 +1,4 @@
+Chain of Responsability can be implemented as a pointer chain or a
+centralized construct
+Enlist objects in the chain, possibly controlling the order.
+Remove object from chain when no longer applicable (e.g., in its own destructor)
