@@ -1,0 +1,6 @@
+Motivation 
+- Textual input needs to be processed
+turned into OOP structures
+- Some examples
+ Programming languages compilers, static code analysis
+Numeric expressions
