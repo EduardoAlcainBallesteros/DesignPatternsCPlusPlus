@@ -1,0 +1,12 @@
+Motivation 
+We need to be informed when certain things happen
+- Object property changes
+- Object does something
+- Some external event occurs
+We want to listen to events and be notified when they occur
+No built-in event functionality in C++
+Function pointers, std::function
+Obsever 
+An observer is an object that wishes to be informed about events happening
+in the system, typically by providing a callback function to call when events occur
+the entity generating the events is sometimes called observable.
