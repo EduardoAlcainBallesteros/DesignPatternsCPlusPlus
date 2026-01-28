@@ -1,0 +1,29 @@
+Motivation 
+Iteration (traversal) is a core functionality of various data structures
+An iterator is a class that facilitates the traversal
+- Keeps pointer to an element 
+- Knows hot to move to a different element
+Iterator types
+- Forward (e.g. on a list)
+- Bidirectional (doubly linked list)
+- Random acccess (vector)
+
+Iterator
+An object that facilitates the traversal of a data structure
+Iterator Requirements
+
+Container Member functions
+begin(): points to the first element in the container; if empry is equal to end()
+end() points to the element immediately after the last element
+Facilitate use of standard algorithms
+Allow the use of range-based for loop
+for (auto & x: my_container)
+Different names for different Iterators
+
+Iterator operators
+
+operator != must return false if two iterators point to the same element 
+operator * (dereferencing) must return a reference to (or a copy of) the data 
+the iterator points to.
+operator ++ gets the iterator to point to the next element
+See discussion in https://www.boost.org/doc/libs/latest/libs/iterator/doc/index.html
