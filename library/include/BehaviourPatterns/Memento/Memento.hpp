@@ -17,6 +17,7 @@ namespace DesignPatterns {
 				public:
 					Memento(const int balance);
 					friend class BankAccount;
+					friend class BankAccountUndo;
 				};
 
 				class DLL_EXPORTS BankAccount {
@@ -38,7 +39,29 @@ namespace DesignPatterns {
 
 				};
 
-				
+				class DLL_EXPORTS BankAccountUndo {
+				private:
+					std::string m_name;
+					int m_balance;
+					std::vector<std::shared_ptr<Memento>> m_snapshoots;
+					int m_current;
+
+				public:
+					BankAccountUndo(std::string m_name, int balance);
+					std::shared_ptr<Memento> deposit(int amount);
+					void restore(std::shared_ptr<Memento>& memento);
+					std::shared_ptr<Memento> undo();
+					std::shared_ptr<Memento> redo();
+
+					friend std::ostream& operator<<(std::ostream& os, const BankAccountUndo& user) {
+						os << "balance: " << user.m_balance ;
+						return os;
+					}
+					const int getBalance() const;
+
+
+				};
+
 				
 			}
 		}
