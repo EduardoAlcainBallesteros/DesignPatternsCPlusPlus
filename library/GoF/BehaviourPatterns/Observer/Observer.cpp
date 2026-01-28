@@ -13,18 +13,28 @@ namespace DesignPatterns {
 				}
 				void ObservablePerson::setAge(int newAge)  {
 					if (newAge != m_age) {
+						auto oldCanVoteFlag = canVote();
 						m_age = newAge;
-						notify("Age");
+						auto newCanVoteFlag = canVote();
+						// The order is important because boost::any m_lastUpdated;
+						// we should set a map with each property update
+						if (oldCanVoteFlag != newCanVoteFlag) {
+							notify("CanVote", boost::any{ newCanVoteFlag });
+						}
+						notify("Age", boost::any{ m_age });
 					}
 					
+				}
+				const bool ObservablePerson::canVote() const {
+					return m_age >= CAN_VOTE_LIMIT;
 				}
 				const std::string& ObservablePerson::getName() const {
 					return m_name;
 				}
 
-				void ObservablePerson::notify(const std::string & propertyName) {
+				void ObservablePerson::notify(const std::string & propertyName, boost::any  propertyValue) {
 					for (auto& elem : m_listeners) {
-						elem->PersonChanged(*this, propertyName, boost::any{ m_age });
+						elem->PersonChanged(*this, propertyName, propertyValue);
 					}
 				}
 				void ObservablePerson::subscribe(PersonListener* pl)
@@ -41,6 +51,9 @@ namespace DesignPatterns {
 					std::cout << "Person " << person.getName() << " updated by ";
 					if (propertyName == "Age") {
 						std::cout << any_cast<int>(newValue) ;
+					}
+					else if (propertyName == "CanVote") {
+						std::cout << any_cast<bool>(newValue);
 					}
 					std::cout << " property name" << propertyName << std::endl;
 					m_lastUpdated = newValue;

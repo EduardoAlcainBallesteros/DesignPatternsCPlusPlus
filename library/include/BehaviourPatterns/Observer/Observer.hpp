@@ -11,6 +11,7 @@ namespace DesignPatterns {
 	namespace GoF {
 		namespace BehaviourPatterns {
 			namespace Observer {
+				constexpr int CAN_VOTE_LIMIT = 16;
 				class ObservablePerson;
 				class DLL_EXPORTS PersonListener {
 				public:
@@ -35,9 +36,10 @@ namespace DesignPatterns {
 				public:
 					ObservablePerson(std::string m_name, int age);
 					virtual void setAge(int newAge) ;
+					virtual const bool canVote() const;
 					virtual const std::string & getName() const;
 					virtual void subscribe(PersonListener* pl);
-					void notify(const std::string& propertyName);
+					void notify(const std::string& propertyName, boost::any propertyValue);
 					friend std::ostream& operator<<(std::ostream& os, const ObservablePerson& user) {
 						os << "FirstName:" << user.m_name << " [" << user.m_age << "]";
 						return os;

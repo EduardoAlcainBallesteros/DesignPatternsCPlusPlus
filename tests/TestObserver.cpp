@@ -10,8 +10,8 @@ using PersonListener = DesignPatterns::GoF::BehaviourPatterns::Observer::PersonL
 
 
 TEST(Observer, SimpleObservableTest) {
-	ObservablePerson op{ "Eduardo",43 };
-	int newAge = 44;
+	ObservablePerson op{ "Eduardo",13 };
+	int newAge = 16;
 	std::shared_ptr< PersonListener>  cl = std::make_shared<ConsoleListener>();
 	std::shared_ptr< PersonListener>  cl2 = std::make_shared<ConsoleListener>();
 
