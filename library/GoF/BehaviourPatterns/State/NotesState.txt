@@ -1,0 +1,14 @@
+Motivation 
+Consider an ordinary telephone
+what you do with it depends on the state of the phone/line
+- if it is ringing or you want to make a call you can pick it up
+- Phone must be off the ook to take/make a call
+- if you are calling someone and it is busy, you put the handset down
+
+Changes in state can be explicit or in response to events (eg. Observer)
+
+State
+A pattern in which the object's behaviour is determined by its state. An 
+object transitions from one state to another (something needs to trigger the 
+transition). A formalized construct which manages states and transitions is called
+a state machine
