@@ -1,0 +1,9 @@
+Motivation 
+Algorithms can be decomposed into common parts + specifics
+Strategy pattern does this through composition
+- High-level algorithm uses an interface
+- Concrete implementations implement the interface
+Template Method does the same Thing through inheritance
+Template
+Allow us o define the "skeleton" of the algorithm, with concrete 
+implementations defined in subclasses.

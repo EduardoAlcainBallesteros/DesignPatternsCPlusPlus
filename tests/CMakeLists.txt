@@ -49,6 +49,7 @@ ${PROJECT_SOURCE_DIR}/TestIterator.cpp
 ${PROJECT_SOURCE_DIR}/TestObserver.cpp
 ${PROJECT_SOURCE_DIR}/TestState.cpp
 ${PROJECT_SOURCE_DIR}/TestStrategy.cpp
+${PROJECT_SOURCE_DIR}/TestTemplate.cpp
 )
 
 find_package(GTest CONFIG REQUIRED)
