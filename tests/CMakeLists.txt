@@ -46,6 +46,7 @@ ${PROJECT_SOURCE_DIR}/TestChainOfResponsibility.cpp
 ${PROJECT_SOURCE_DIR}/TestCommand.cpp
 ${PROJECT_SOURCE_DIR}/TestInterpreter.cpp
 ${PROJECT_SOURCE_DIR}/TestIterator.cpp
+${PROJECT_SOURCE_DIR}/TestObserver.cpp
 ${PROJECT_SOURCE_DIR}/TestState.cpp
 )
 

@@ -26,6 +26,7 @@ namespace DesignPatterns {
 				private:
 					boost::any m_lastUpdated;
 					std::string m_consoleName;
+					// https://en.cppreference.com/w/cpp/atomic/atomic.html
 					std::atomic<int> m_calls;
 				public:	
 					ConsoleListener();
