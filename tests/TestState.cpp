@@ -1,12 +1,24 @@
 #include "gtest/gtest.h"
+#include <array>
 #include <vector>
 #include <format>
 #include "BehaviourPatterns/State/State.hpp"
+#include "BehaviourPatterns/State/StateBoost.hpp"
 
 
 using PhoneState = DesignPatterns::GoF::BehaviourPatterns::State::PhoneState;
 using MachineState = DesignPatterns::GoF::BehaviourPatterns::State::MachineState;
 using Trigger = DesignPatterns::GoF::BehaviourPatterns::State::Trigger;
+//using PhoneStateMachine = DesignPatterns::GoF::BehaviourPatterns::State::PhoneStateMachine;
+// Boost States
+//using CallDialed = DesignPatterns::GoF::BehaviourPatterns::State::CallDialed;
+//using HungUp = DesignPatterns::GoF::BehaviourPatterns::State::HungUp;
+//using CallConnected = DesignPatterns::GoF::BehaviourPatterns::State::CallConnected;
+//using TakenOffHold = DesignPatterns::GoF::BehaviourPatterns::State::TakenOffHold;
+//using LeftMessage = DesignPatterns::GoF::BehaviourPatterns::State::LeftMessage;
+
+
+
 
 TEST(State, SimplePhoneStateInteractive) {
 	
@@ -94,4 +106,98 @@ TEST(State, SimplePhoneCheckTransistState) {
 	ASSERT_TRUE(phoneSimulation.transistState(0));
 	ASSERT_EQ(phoneSimulation.getCurrentState(), PhoneState::State::Connected);
 
+}
+//constexpr std::array<std::string,5> state_names ={ "off hook", "connecting",  "connected", "on hold",  "destroyed" };
+namespace msm = boost::msm;
+namespace mpl = boost::mpl;
+using namespace msm::front;
+constexpr std::array<std::string, 5> state_names = { "off hook", "connecting",  "connected", "on hold",  "destroyed" };
+
+
+// States
+struct  CallDialed {};
+struct  HungUp {};
+struct  CallConnected {};
+struct  PlacedOnHold {};
+struct  TakenOffHold {};
+struct  LeftMessage {};
+struct  PhoneThrownIntoWall {};
+
+            struct  PhoneStateMachine : state_machine_def<PhoneStateMachine>
+            {
+            
+                bool angry{ true }; // start with false
+
+                struct OffHook : state<> {};
+                struct Connecting : state<>
+                {
+                    template <class Event, class FSM>
+                    void on_entry(Event const& evt, FSM&)
+                    {
+                        std::cout << "We are connecting..." << std::endl;
+                    }
+                    // also on_exit
+                };
+                struct Connected : state<> {};
+                struct OnHold : state<> {};
+                struct PhoneDestroyed : state<> {};
+
+                struct PhoneBeingDestroyed
+                {
+                    template <class EVT, class FSM, class SourceState, class TargetState>
+                    void operator()(EVT const&, FSM&, SourceState&, TargetState&)
+                    {
+                        std::cout << "Phone breaks into a million pieces" << std::endl;
+                    }
+                };
+
+                struct CanDestroyPhone
+                {
+                    template <class EVT, class FSM, class SourceState, class TargetState>
+                    bool operator()(EVT const&, FSM& fsm, SourceState&, TargetState&)
+                    {
+                        return fsm.angry;
+                    }
+                };
+
+                // start, event, target, action, guard
+                struct transition_table : mpl::vector <
+                    // Current state, trigger, nex state
+                    Row<OffHook, CallDialed, Connecting>,
+                    Row<Connecting, CallConnected, Connected>,
+                    Row<Connected, PlacedOnHold, OnHold>,
+                    Row<OnHold, PhoneThrownIntoWall, PhoneDestroyed,
+                    PhoneBeingDestroyed, CanDestroyPhone>
+                > {
+                };
+
+                // starting state
+                typedef OffHook initial_state;
+
+                // what happens if there's nowhere to go
+                template <class FSM, class Event>
+                void no_transition(Event const& e, FSM&, int state)
+                {
+                    std::cout << "No transition from state " << state_names[state]
+                        << " on event " << typeid(e).name() << std::endl;
+                }
+            };
+
+TEST(State, SimplePhoneBoost) {
+	//PhoneStateMachine phoneStateMachine;
+	boost::msm::back::state_machine<PhoneStateMachine> phone;
+	auto info = [&]() {
+		auto i = phone.current_state()[0];
+		std::cout << "The phone " << state_names[i] << std::endl;
+		};
+
+	info();
+	phone.process_event(CallDialed{});
+	info();
+	phone.process_event(CallConnected{});
+	info();
+	phone.process_event(PlacedOnHold{});
+	info();
+	phone.process_event(PhoneThrownIntoWall{});
+	info();
 }
