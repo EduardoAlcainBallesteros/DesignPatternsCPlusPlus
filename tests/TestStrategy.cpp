@@ -5,6 +5,11 @@
 
 
 using TextProcessor = DesignPatterns::GoF::BehaviourPatterns::Strategy::TextProcessor;
+using HtmlListStrategy = DesignPatterns::GoF::BehaviourPatterns::Strategy::HtmlListStrategy;
+using MarkdownListStrategy = DesignPatterns::GoF::BehaviourPatterns::Strategy::MarkdownListStrategy;
+using TextProcessorMark = DesignPatterns::GoF::BehaviourPatterns::Strategy::TextProcessorExpplicit< MarkdownListStrategy>;
+
+using TextProcessorHtml = DesignPatterns::GoF::BehaviourPatterns::Strategy::TextProcessorExpplicit< HtmlListStrategy>;
 
 TEST(Strategy, SimpleStrategyTextProcessTextHtml) {
 	TextProcessor texProcessor;
@@ -39,6 +44,22 @@ TEST(Strategy, SimpleStrategyTextProcessTextCombined) {
 	texProcessor.appendList(items);
 	expected = std::format("<ul>\n<li>Hallo</li>\n<li>Welt</li>\n<li>!</li>\n</ul>\n");
 	EXPECT_EQ(expected, texProcessor.str());
+
+}
+
+TEST(Strategy, SimpleStrategyTextProcessTextStatic) {
+	TextProcessorHtml texProcessorHtml;
+	TextProcessorMark texProcessorMark;
+	std::vector<std::string> items{ "Hallo", "Welt","!" };
+	texProcessorHtml.appendList(items);
+	
+	std::string expected = std::format("<ul>\n<li>Hallo</li>\n<li>Welt</li>\n<li>!</li>\n</ul>\n");
+	EXPECT_EQ(expected, texProcessorHtml.str());
+	
+	
+	texProcessorMark.appendList(items);
+	expected = std::format(" * Hallo\n * Welt\n * !\n");
+	EXPECT_EQ(expected, texProcessorMark.str());
 
 }
 

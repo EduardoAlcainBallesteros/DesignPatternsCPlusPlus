@@ -7,6 +7,8 @@ namespace DesignPatterns {
 	namespace GoF {
 		namespace BehaviourPatterns {
 			namespace Strategy {
+				template class TextProcessorExpplicit<HtmlListStrategy>;
+				template class TextProcessorExpplicit<MarkdownListStrategy>;
 				void TextProcessor::appendList(const std::vector<std::string> items)
 				{
 					m_strategies[m_currentFormat]->start(m_ss);
@@ -24,6 +26,8 @@ namespace DesignPatterns {
 				std::string TextProcessor::str() const {
 					return m_ss.str();
 				}
+
+
 				void TextProcessor::setOutputFormat(Outputformat format)
 				{
 					switch (format)
@@ -73,6 +77,34 @@ namespace DesignPatterns {
 				{
 					ss << "<li>" << str << "</li>" << std::endl;
 				}
+				template<typename LS>
+				TextProcessorExpplicit<LS>::TextProcessorExpplicit() : m_listStrategy{ std::make_unique<LS>() }
+				{
+
+				}
+
+
+				template<typename LS>
+				void TextProcessorExpplicit<LS>::appendList(const std::vector<std::string> items)
+				{
+					m_listStrategy->start(m_ss);
+					for (const auto& item : items) {
+						m_listStrategy->addListItem(m_ss, item);
+					}
+					m_listStrategy->end(m_ss);
+				}
+				template<typename LS>
+				void TextProcessorExpplicit<LS>::clear() {
+					// Ser empty
+					m_ss.str("");
+					// set the pointer to zero
+					m_ss.clear();
+				}
+				template<typename LS>
+				std::string TextProcessorExpplicit<LS>::str() const {
+					return m_ss.str();
+				}
+
 			}
 		}
 	}

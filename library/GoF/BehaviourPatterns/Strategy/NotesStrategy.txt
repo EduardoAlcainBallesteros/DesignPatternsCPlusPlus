@@ -1,0 +1,12 @@
+Motivation 
+Many algorithms can be decomposed into higher and lower level parts
+Making tea can be decomposed into
+- The process of making a hot beverage (boild water, pour into cup) and
+- Tea-specific thins (get a teabag)
+
+The high-level algorithm can then be reused for making coffee or hot chocolate
+- Supported by beverage-specific strategies 
+
+Strategy 
+Enables the exact behaviour of a system to be selected at either run-time (dynamic)
+or compile-time (static). Also know as a policy.

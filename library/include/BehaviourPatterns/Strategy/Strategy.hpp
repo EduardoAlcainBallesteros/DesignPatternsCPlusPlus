@@ -53,6 +53,19 @@ namespace DesignPatterns {
 					Outputformat m_currentFormat;
 					std::map< Outputformat, std::unique_ptr<ListStrategy>> m_strategies;
 				};
+				template< typename LS>
+				class DLL_EXPORTS TextProcessorExpplicit {
+				public:
+					TextProcessorExpplicit();
+					void appendList(const std::vector<std::string> items);
+					
+					void clear();
+					std::string str() const;
+				private:
+					std::stringstream m_ss;
+					
+					std::unique_ptr<ListStrategy> m_listStrategy;
+				};
 			}
 		}
 	}
