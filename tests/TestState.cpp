@@ -125,7 +125,7 @@ struct  PhoneThrownIntoWall {};
 
             struct  PhoneStateMachine : state_machine_def<PhoneStateMachine>
             {
-            
+				// use for a guard in a transition allow the 
                 bool angry{ true }; // start with false
 
                 struct OffHook : state<> {};
@@ -139,18 +139,25 @@ struct  PhoneThrownIntoWall {};
                     // also on_exit
                 };
                 struct Connected : state<> {};
-                struct OnHold : state<> {};
+				// Creates only one and at the beginning
+				struct OnHold : state<> {
+					OnHold() { std::cout << "ON HOLD" << std::endl; }
+				};
                 struct PhoneDestroyed : state<> {};
-
+				// Action
                 struct PhoneBeingDestroyed
                 {
+					// EVT Event
+					// FSM PhoneStateMachine
+					// Source State state where we are
+					// TargetState where we go
                     template <class EVT, class FSM, class SourceState, class TargetState>
-                    void operator()(EVT const&, FSM&, SourceState&, TargetState&)
+                    void operator()(EVT const& evt, FSM&, SourceState&, TargetState&)
                     {
-                        std::cout << "Phone breaks into a million pieces" << std::endl;
+                        std::cout << "Phone breaks into a million pieces " << typeid(evt).name() << std::endl;
                     }
                 };
-
+				// Guard
                 struct CanDestroyPhone
                 {
                     template <class EVT, class FSM, class SourceState, class TargetState>
@@ -160,7 +167,7 @@ struct  PhoneThrownIntoWall {};
                     }
                 };
 
-                // start, event, target, action, guard
+                // start, event, target, action (do the stuff), guard (indicate if we can do the action)
                 struct transition_table : mpl::vector <
                     // Current state, trigger, nex state
                     Row<OffHook, CallDialed, Connecting>,
@@ -199,5 +206,8 @@ TEST(State, SimplePhoneBoost) {
 	phone.process_event(PlacedOnHold{});
 	info();
 	phone.process_event(PhoneThrownIntoWall{});
+	info();
+	// When the machine state cannot transit we call no_transition
+	phone.process_event(CallDialed{});
 	info();
 }
