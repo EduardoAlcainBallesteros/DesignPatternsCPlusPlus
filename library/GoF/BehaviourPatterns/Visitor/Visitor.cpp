@@ -18,7 +18,7 @@ namespace DesignPatterns {
 				{
 				}
 
-				void ListItem::accept(Visitor& visitor)
+				void ListItem::accept(Visitor& visitor) const
 				{
 					visitor.visit(*this);
 				}
@@ -31,7 +31,7 @@ namespace DesignPatterns {
 				{
 				}
 
-				void Paragraph::accept(Visitor& visitor)
+				void Paragraph::accept(Visitor& visitor) const
 				{
 					visitor.visit(*this);
 				}
@@ -48,8 +48,16 @@ namespace DesignPatterns {
 					return m_text;
 				}
 
+				ListVisitor::ListVisitor(const std::initializer_list<ListItem>& _Ilist) :m_vec(_Ilist) {
 
+				}
+				const std::vector<ListItem>& ListVisitor::operator()() const {
+					return m_vec;
+				}
 
+				void ListVisitor::accept(Visitor& visitor) const {
+					visitor.visit(*this);
+				}
 
 				HtmlVisitor::~HtmlVisitor() {
 
@@ -59,6 +67,14 @@ namespace DesignPatterns {
 				}
 				void HtmlVisitor::visit(const ListItem& list) {
 					m_ss << "<li>" << list.getText() << "</li>" << std::endl;
+				}
+
+				void HtmlVisitor::visit(const ListVisitor& p) {
+					m_ss << "<lu>\n";
+					for ( auto& item : p()) {
+						item.accept(*this);
+					}
+					m_ss << "</lu>" << std::endl;
 				}
 				
 				void HtmlVisitor::visit(const TextElement& text) {

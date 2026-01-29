@@ -50,6 +50,7 @@ ${PROJECT_SOURCE_DIR}/TestObserver.cpp
 ${PROJECT_SOURCE_DIR}/TestState.cpp
 ${PROJECT_SOURCE_DIR}/TestStrategy.cpp
 ${PROJECT_SOURCE_DIR}/TestTemplate.cpp
+${PROJECT_SOURCE_DIR}/TestVisitor.cpp
 )
 
 find_package(GTest CONFIG REQUIRED)

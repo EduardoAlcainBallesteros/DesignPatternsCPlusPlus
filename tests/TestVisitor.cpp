@@ -9,17 +9,11 @@ using Paragraph = DesignPatterns::GoF::BehaviourPatterns::Visitor::Paragraph;
 using ListItem = DesignPatterns::GoF::BehaviourPatterns::Visitor::ListItem;
 using Paragraph = DesignPatterns::GoF::BehaviourPatterns::Visitor::Paragraph;
 using HtmlVisitor = DesignPatterns::GoF::BehaviourPatterns::Visitor::HtmlVisitor;
-//using ListVisitor = DesignPatterns::GoF::BehaviourPatterns::Visitor::ListVisitor;
+using ListVisitor = DesignPatterns::GoF::BehaviourPatterns::Visitor::ListVisitor;
 
 using Element = DesignPatterns::GoF::BehaviourPatterns::Visitor::Element;
 
-// I have problems with 
-class DLL_EXPORTS ListVisitor : std::vector<ListItem>, public Element {
-public:
-	explicit ListVisitor(const std::initializer_list<value_type>& _Ilist) :std::vector<value_type>(_Ilist) {
 
-	}
-};
 TEST(Visitor, SimpleVisitorTest) {
 	Paragraph p{"Here are some colours"};
 	ListItem red{ "Red" };
@@ -29,8 +23,8 @@ TEST(Visitor, SimpleVisitorTest) {
 
 	
 
-	/*ListVisitor colours{ red, green, blue };*/
-	std::vector<Element*> documents{ &p };
+	ListVisitor colours{ red, green, blue };
+	std::vector<Element*> documents{ &p, &colours };
 	for (const auto& item : documents) {
 		item->accept(html);
 	}
