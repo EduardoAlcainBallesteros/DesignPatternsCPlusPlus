@@ -1,0 +1,18 @@
+Motivation 
+Need to define a new operation on an entire class hierachy.
+In C++ there are not extensions methods like in C# it is difficult
+to do this.
+- E.g make a document model printable to HTML/Markdown
+
+Do not want to keep modifying every class in the hieracy
+Create external component to andle the rendering 
+- But avoid type checks
+Visitor 
+A pattern where a component (visitor) is allowed to traverse the entire inheritance
+hierachy. Implemented by propagating a single visit() function through the 
+entire hierachy. 
+Dispatch
+which function to call?
+Single dispatch: depends on name of request and type of receiver.
+Double dispatch: depends on name of request ant type of two receiverrs
+(type of visitor, type of element being visited)
